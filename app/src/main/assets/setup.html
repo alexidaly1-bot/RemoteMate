@@ -33,7 +33,7 @@ button:disabled{opacity:.45}
 .tv.off{opacity:.55}
 .tv .forget{background:transparent;color:var(--muted);padding:6px 10px;font-size:18px}
 .brand{display:inline-block;font-style:normal;font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:10px;padding:1px 8px;margin-left:6px;color:var(--muted)}
-.brand.googletv{color:#8ab4f8;border-color:#3b4f6e}.brand.roku{color:#c79bff;border-color:#4e3b6e}
+.brand.googletv{color:#8ab4f8;border-color:#3b4f6e}.brand.firetv{color:#ffb86b;border-color:#6e523b}.brand.roku{color:#c79bff;border-color:#4e3b6e}
 .rowin{display:flex;gap:8px}
 input{flex:1;min-width:0;font:inherit;font-size:17px;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
 input:focus{outline:none;border-color:var(--ink)}
@@ -56,7 +56,7 @@ svg{stroke-linecap:round;stroke-linejoin:round}
 </style></head>
 <body><main>
 <h1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="7.5" y="7.5" width="9" height="14.5" rx="2.5"/><circle cx="12" cy="12" r="1.8"/><path d="M10.5 18.5h3"/><path d="M9.5 4.3a3.6 3.6 0 0 1 5 0M7.6 2.4a6.2 6.2 0 0 1 8.8 0" stroke="#3ccf6e"/></svg>RemoteMate</h1>
-<p class="lead">A remote for your smart TV over Wi-Fi. Works with Google TV, Android TV and Roku. Samsung, LG and Fire TV are coming.</p>
+<p class="lead">A remote for your smart TV over Wi-Fi. Works with Google TV, Android TV, Roku and Fire TV. Samsung and LG are coming.</p>
 
 <section class="card">
   <h2><span class="n" id="n1">1</span>Your TV</h2>
@@ -114,7 +114,7 @@ const BN={googletv:'Google TV',roku:'Roku',samsung:'Samsung',lg:'LG webOS',firet
 const TVIC='<svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="12.5" rx="1.5"/><path d="M8 20.5h8"/></svg>';
 let pending=null,finding=false,status={tvs:[]};
 const found={}; // host → tv (best brand wins)
-const RANK={googletv:5,roku:5,firetv:3,samsung:3,lg:3,sony:2,other:1};
+const RANK={googletv:5,roku:5,firetv:5,samsung:3,lg:3,sony:2,other:1};
 
 function refresh(){
   status=JSON.parse(S.status());const st=status;
@@ -159,6 +159,7 @@ function startPair(t){
 function say(html,cls){const m=$('#pairMsg');m.hidden=false;m.innerHTML=html;m.className='msg'+(cls?' '+cls:'')}
 function onPair(step,msg){
   if(step==='code'){$('#codeMsg').textContent='A 6-character code is showing on your TV. Type it here:';$('#bCode').disabled=false;$('#code').focus()}
+  else if(step==='allow'){say('<span class="spin"></span>Connecting… If the TV asks <b>Allow USB debugging?</b>, tick <b>Always allow</b> and choose <b>Allow</b>.')}
   else if(step==='error'){
     if(pending&&pending.brand==='googletv'){$('#codeMsg').textContent=msg;$('#codeMsg').className='msg bad';$('#bCode').disabled=true}
     else say(esc(msg),'bad');

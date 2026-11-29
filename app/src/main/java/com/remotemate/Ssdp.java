@@ -126,6 +126,7 @@ public final class Ssdp {
     public static Tv probe(String host) {
         try { return new Tv(host, "roku", RokuDriver.probe(host, 2000), ""); } catch (Exception ignored) { }
         if (portOpen(host, GoogleTvDriver.PAIR_PORT, 1500)) return new Tv(host, "googletv", "TV at " + host, "");
+        if (portOpen(host, FireTvDriver.PORT, 1200)) return new Tv(host, "firetv", "Fire TV at " + host, "");
         if (portOpen(host, 8002, 800) || portOpen(host, 8001, 800)) return new Tv(host, "samsung", "Samsung TV", "");
         if (portOpen(host, 3000, 800) || portOpen(host, 3001, 800)) return new Tv(host, "lg", "LG TV", "");
         return null;

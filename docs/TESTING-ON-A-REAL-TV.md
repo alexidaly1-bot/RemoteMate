@@ -16,11 +16,19 @@ Not tested: anything that needs a real phone, real TV, camera or mic.
 8. Voice: phone hears you → Roku search opens with the words.
 9. If it says "blocked": Roku Settings › System › Advanced system settings › Control by mobile apps.
 
+## Fire TV (Caitlin's Fire TV)
+10. On the Fire TV: Settings › My Fire TV › Developer options › ADB debugging = On.
+    No Developer options? Settings › My Fire TV › About, press OK on the device name 7 times.
+11. In RemoteMate tap the Fire TV → TV asks "Allow USB debugging?" → tick Always allow → Allow.
+12. Buttons, touchpad (check how quick it feels), hold OK, volume, Settings, Netflix/YouTube/Prime buttons.
+13. Voice: phone hears you → Fire TV search opens and the words are typed.
+14. Turn the Fire TV off and on: reconnects without asking again.
+
 ## Phone (Galaxy Z Fold6)
-10. Edge bar: swipe open, hold to move, fold/unfold keeps size.
-11. Editor on the phone: hold to move, ✕, +, Done. Close and reopen: layout kept.
-12. Photo: take a photo of Settings › About. Check it names the brand.
-13. Quick settings tile.
+15. Edge bar: swipe open, hold to move, fold/unfold keeps size.
+16. Editor on the phone: hold to move, ✕, +, Done. Close and reopen: layout kept.
+17. Photo: take a photo of Settings › About. Check it names the brand.
+18. Quick settings tile.
 
 ## Chromebook
-14. Opens as a window. Keyboard shortcuts. IP box works if search finds nothing.
+19. Opens as a window. Keyboard shortcuts. IP box works if search finds nothing.

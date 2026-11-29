@@ -24,7 +24,7 @@ final class Finder {
 
     private static final String[][] MDNS = {
             {GoogleTvDriver.MDNS_TYPE, "googletv"},
-            {"_amzn-wplay._tcp", "firetv"},
+            {FireTvDriver.MDNS_TYPE, "firetv"},
     };
 
     private final Context ctx;

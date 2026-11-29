@@ -111,7 +111,7 @@ const PANEL = { viewport: { width: 300, height: 1163 }, deviceScaleFactor: 1.62,
   // layouts picker lists presets + My layout, and switching works
   await tap('#grip'); await p.click('[data-m=layouts]');
   const names = await p.$$eval('#layoutList .item', els => els.map(e => e.textContent));
-  ok(names.join('|') === "My layout ✓|Alex's layout|Google TV|Roku", 'Layouts list: ' + names.join(' | '));
+  ok(names.join('|') === "My layout ✓|Alex's layout|Fire TV|Google TV|Roku", 'Layouts list: ' + names.join(' | '));
   await p.click('#layoutList [data-l=roku]');
   ok(await p.locator('.key[aria-label="Replay"]').count() === 1, 'Switching to the Roku preset shows its buttons');
 
@@ -123,6 +123,15 @@ const PANEL = { viewport: { width: 300, height: 1163 }, deviceScaleFactor: 1.62,
   ok(dim === 0, 'Every button in the Roku preset is one a Roku understands');
   r = await k.locator('.pill').first().boundingBox(); await k.mouse.move(r.x + 40, r.y + 20); await k.mouse.down(); await k.mouse.up();
   c = await k.evaluate(() => window.calls); ok(JSON.stringify(c) === '[["launch","12"]]', 'Netflix on Roku launches channel 12');
+
+  // ---------- 4b. Fire TV preset on a Fire TV ----------
+  const FIRE = GOOGLE.filter(n => !['PROFILE','INPUT','USB','HDMI1','HDMI2','HDMI3','HDMI4','APPS'].includes(n));
+  const f = await page(PANEL, bridgeScript('firetv', 'firetv', FIRE));
+  await f.goto('file://' + A + '/panel.html');
+  await f.screenshot({ path: OUT + '/firetv-layout.png' });
+  ok(await f.$$eval('.key', els => els.filter(e => e.style.opacity === '0.35').length) === 0, 'Every button in the Fire TV preset is one a Fire TV understands');
+  r = await f.locator('.pill').first().boundingBox(); await f.mouse.move(r.x + 40, r.y + 20); await f.mouse.down(); await f.mouse.up();
+  ok(JSON.stringify(await f.evaluate(() => window.calls)) === '[["launch","com.netflix.ninja"]]', 'Netflix on Fire TV opens com.netflix.ninja');
 
   // ---------- 5. no TV yet / can't reach ----------
   await k.evaluate(() => onState('offline', 'Can’t reach the Roku. Is it on, and on the same Wi-Fi?'));
@@ -147,14 +156,22 @@ const PANEL = { viewport: { width: 300, height: 1163 }, deviceScaleFactor: 1.62,
   await s.evaluate(() => {
     onFound({host:'192.168.1.23',brand:'googletv',name:'Kogan G6',brandName:'Google TV',supported:true});
     onFound({host:'192.168.1.30',brand:'roku',name:'Lounge Roku TV',brandName:'Roku',supported:true});
+    onFound({host:'10.38.130.87',brand:'firetv',name:"Caitlin's Fire TV",brandName:'Fire TV',supported:true});
     onFound({host:'192.168.1.41',brand:'samsung',name:'[TV] Samsung Q60',brandName:'Samsung',supported:false});
     onFound({host:'192.168.1.23',brand:'other',name:'Kogan',brandName:'Other',supported:false}); // same TV via DIAL: Google TV wins
   });
   const cards = await s.$$eval('#tvs .tv', els => els.map(e => e.textContent));
-  ok(cards.length === 3 && cards[0].includes('Kogan G6') && cards[2].includes('Coming in a later version'), 'Found TVs listed, one card per TV, unsupported last');
+  ok(cards.length === 4 && cards[0].includes('Kogan G6') && cards[3].includes('Coming in a later version'), 'Found TVs listed, one card per TV, unsupported last');
   await s.screenshot({ path: OUT + '/setup-found.png' });
   await s.click('#tvs [data-h="192.168.1.30"]');
   ok(JSON.stringify(await s.evaluate(() => scalls.at(-1))) === '["pair","roku","192.168.1.30","Lounge Roku TV"]', 'Tapping the Roku connects straight away (no code)');
+  await s.click('#tvs [data-h="10.38.130.87"]');
+  ok(JSON.stringify(await s.evaluate(() => scalls.at(-1))) === '["pair","firetv","10.38.130.87","Caitlin\'s Fire TV"]', 'Tapping the Fire TV starts pairing');
+  await s.evaluate(() => onPair('allow', ''));
+  ok((await s.textContent('#pairMsg')).includes('Allow USB debugging?'), 'Fire TV tells you to press Allow on the TV');
+  await s.screenshot({ path: OUT + '/setup-firetv.png' });
+  await s.evaluate(() => onPair('error', 'The Fire TV isn’t accepting connections. Turn on ADB debugging on the Fire TV: Settings › My Fire TV › Developer options › ADB debugging.'));
+  await s.screenshot({ path: OUT + '/setup-firetv-off.png' });
   await s.click('#tvs [data-h="192.168.1.23"]');
   await s.evaluate(() => onPair('code', ''));
   ok(await s.locator('#codeBox:not([hidden])').count() === 1, 'Tapping the Google TV asks for the code');

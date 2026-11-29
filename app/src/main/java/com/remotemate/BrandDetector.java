@@ -96,5 +96,5 @@ public final class BrandDetector {
     }
 
     /** Brands this version can control. */
-    public static boolean supported(String platform) { return platform.equals("googletv") || platform.equals("roku"); }
+    public static boolean supported(String platform) { return platform.equals("googletv") || platform.equals("roku") || platform.equals("firetv"); }
 }

@@ -182,6 +182,7 @@ public class MainActivity extends Activity {
                     TvDriver d = Tvs.make(MainActivity.this, brand);
                     pending = d;
                     pendingName = name;
+                    if (d.pairing() == TvDriver.Pairing.ALLOW) js("onPair('allow','')");
                     d.pairStart(host.trim(), Build.MODEL + " (RemoteMate)");
                     if (d.pairing() == TvDriver.Pairing.CODE) js("onPair('code','')");
                     else {

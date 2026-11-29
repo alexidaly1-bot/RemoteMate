@@ -59,6 +59,7 @@ public final class Tvs {
     /** A driver for a brand, sharing the phone's Google TV key. */
     static TvDriver make(Context c, String brand) {
         if ("roku".equals(brand)) return new RokuDriver();
+        if ("firetv".equals(brand)) return new FireTvDriver(new File(c.getFilesDir(), "remote-key.p12"), android.os.Build.MODEL + " RemoteMate");
         return new GoogleTvDriver(new File(c.getFilesDir(), "remote-key.p12"));
     }
 
@@ -80,7 +81,7 @@ public final class Tvs {
 
     // ================= layouts =================
 
-    static final String[] PRESETS = {"googletv", "roku", "alex"};
+    static final String[] PRESETS = {"googletv", "roku", "firetv", "alex"};
 
     static String asset(Context c, String path) {
         try (InputStream in = c.getAssets().open(path)) {
