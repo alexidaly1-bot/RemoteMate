@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+  <!-- RemoteMate icon (Alex's design): white outlined remote with Wi-Fi signal on teal. Full-bleed square. -->
+  <rect width="108" height="108" fill="#1F5F73"/>
+  <g fill="none" stroke="#FFFFFF" stroke-linecap="round">
+    <path stroke-width="3.8" d="M47.4 31.1a9 9 0 0 1 12.8 0"/>
+    <path stroke-width="3.8" d="M42.5 26.3a16 16 0 0 1 22.6 0"/>
+    <rect x="38.6" y="43.2" width="31.1" height="50.1" rx="3.8" stroke-width="3"/>
+    <rect x="44.7" y="44.6" width="12.2" height="6.4" rx="3.2" stroke-width="3"/>
+    <g stroke-width="1.2">
+      <circle cx="45.5" cy="56.1" r="2.5"/><circle cx="53.8" cy="56.1" r="2.5"/><circle cx="62.5" cy="56.1" r="2.5"/>
+      <circle cx="45.5" cy="63.3" r="2.5"/><circle cx="53.8" cy="63.3" r="2.5"/><circle cx="62.5" cy="63.3" r="2.5"/>
+    </g>
+  </g>
+  <circle cx="53.8" cy="37.5" r="3" fill="#FFFFFF"/>
+  <g fill="none" stroke="#E8101C" stroke-width="1.2" stroke-linecap="round">
+    <path d="M61.1 47.6a2.3 2.3 0 1 0 2.8 0"/><path d="M62.5 46.1v2.2"/>
+  </g>
+  <rect x="42.4" y="67.8" width="23.5" height="11.8" fill="#BDC6C9"/>
+  <rect x="42.4" y="81.9" width="23.5" height="1.9" fill="#FFFFFF"/>
+  <rect x="42.4" y="87.2" width="23.5" height="1.9" fill="#FFFFFF"/>
+</svg>
