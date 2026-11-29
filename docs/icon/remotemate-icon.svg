@@ -1,16 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
-  <!-- RemoteMate: white remote, orange signal. Background teal. Full-bleed square (Play applies the rounded mask). -->
+  <!-- RemoteMate: plain white remote with one circle, orange signal. Full-bleed square (Play rounds the corners). -->
   <rect width="108" height="108" fill="#1F5F73"/>
-  <g transform="rotate(-18 54 58)">
-    <rect x="40" y="33" width="28" height="52" rx="9" fill="#FFFFFF"/>
-    <circle cx="54" cy="48" r="8.6" fill="#1F5F73"/>
-    <circle cx="54" cy="48" r="3.4" fill="#FFFFFF"/>
-    <circle cx="48" cy="64.5" r="2.8" fill="#1F5F73"/>
-    <circle cx="60" cy="64.5" r="2.8" fill="#1F5F73"/>
-    <rect x="46" y="71.5" width="16" height="4.2" rx="2.1" fill="#1F5F73"/>
-  </g>
+  <path fill="#FFFFFF" fill-rule="evenodd" d="M48,36h12a8,8 0 0 1 8,8v32a8,8 0 0 1-8,8h-12a8,8 0 0 1-8,-8v-32a8,8 0 0 1 8,-8z M54,43a8,8 0 1 0 0.01,0z"/>
   <g fill="none" stroke="#F28C28" stroke-width="3.6" stroke-linecap="round">
-    <path d="M63.5 27.5a8 8 0 0 1 8 8"/>
-    <path d="M64 19.5a16 16 0 0 1 16 16"/>
+    <path d="M47 28a10 10 0 0 1 14 0"/>
+    <path d="M42 22a17 17 0 0 1 24 0"/>
   </g>
 </svg>
