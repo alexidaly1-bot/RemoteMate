@@ -1,0 +1,10 @@
+{"name":"Fire TV","brand":"firetv","rows":[
+  {"type":"keys","items":["MUTE","grip","POWER"]},
+  {"type":"apps","items":[
+    {"name":"Netflix","firetv":"com.netflix.ninja","googletv":"market://launch?id=com.netflix.ninja","roku":"12"},
+    {"name":"YouTube","firetv":"com.amazon.firetv.youtube","googletv":"market://launch?id=com.google.android.youtube.tv","roku":"837"},
+    {"name":"Prime Video","firetv":"com.amazon.avod","googletv":"market://launch?id=com.amazon.amazonvideo.livingroom","roku":"13"}]},
+  {"type":"keys","items":["KEYBOARD","SEARCH","SETTINGS","REWIND","PLAY_PAUSE","FFWD","MIC","VOLUME","LIVE_TV","PREV","NEXT"]},
+  {"type":"touchpad"},
+  {"type":"keys","items":["BACK","HOME","MENU"]}
+]}
