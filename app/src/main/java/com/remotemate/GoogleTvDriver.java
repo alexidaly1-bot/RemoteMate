@@ -106,7 +106,7 @@ public final class GoogleTvDriver extends TvDriver {
         @Override public synchronized void put(String host, String fp) {
             Properties p = load();
             p.setProperty(host, fp);
-            try (FileOutputStream out = new FileOutputStream(file())) { p.store(out, "RemoteMate: paired TV certificates"); } catch (Exception ignored) { }
+            try (FileOutputStream out = new FileOutputStream(file())) { p.store(out, "ClickMate: paired TV certificates"); } catch (Exception ignored) { }
         }
     };
 

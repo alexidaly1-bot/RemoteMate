@@ -183,7 +183,7 @@ public class MainActivity extends Activity {
                     pending = d;
                     pendingName = name;
                     if (d.pairing() == TvDriver.Pairing.ALLOW) js("onPair('allow','')");
-                    d.pairStart(host.trim(), Build.MODEL + " (RemoteMate)");
+                    d.pairStart(host.trim(), Build.MODEL + " (ClickMate)");
                     if (d.pairing() == TvDriver.Pairing.CODE) js("onPair('code','')");
                     else {
                         String n = d instanceof RokuDriver && !((RokuDriver) d).deviceName().isEmpty() ? ((RokuDriver) d).deviceName() : name;
@@ -258,7 +258,7 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void addTile() {
             main.post(() -> {
                 StatusBarManager sb = getSystemService(StatusBarManager.class);
-                sb.requestAddTileService(new ComponentName(MainActivity.this, RemoteTile.class), "RemoteMate",
+                sb.requestAddTileService(new ComponentName(MainActivity.this, RemoteTile.class), "ClickMate",
                         Icon.createWithResource(MainActivity.this, R.drawable.ic_stat), getMainExecutor(), r -> js("refresh()"));
             });
         }

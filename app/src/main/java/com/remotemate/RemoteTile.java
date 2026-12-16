@@ -13,7 +13,7 @@ public class RemoteTile extends TileService {
         Tile t = getQsTile();
         if (t == null) return;
         t.setState(RemoteService.running ? Tile.STATE_ACTIVE : Tile.STATE_INACTIVE);
-        t.setLabel("RemoteMate");
+        t.setLabel("ClickMate");
         t.updateTile();
     }
 

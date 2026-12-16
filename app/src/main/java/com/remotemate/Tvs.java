@@ -59,7 +59,7 @@ public final class Tvs {
     /** A driver for a brand, sharing the phone's Google TV key. */
     static TvDriver make(Context c, String brand) {
         if ("roku".equals(brand)) return new RokuDriver();
-        if ("firetv".equals(brand)) return new FireTvDriver(new File(c.getFilesDir(), "remote-key.p12"), android.os.Build.MODEL + " RemoteMate");
+        if ("firetv".equals(brand)) return new FireTvDriver(new File(c.getFilesDir(), "remote-key.p12"), android.os.Build.MODEL + " ClickMate");
         return new GoogleTvDriver(new File(c.getFilesDir(), "remote-key.p12"));
     }
 

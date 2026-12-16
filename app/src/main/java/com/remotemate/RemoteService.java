@@ -132,7 +132,7 @@ public class RemoteService extends Service implements TvDriver.Listener {
         PendingIntent stop = PendingIntent.getService(this, 2, new Intent(this, RemoteService.class).setAction(STOP), PendingIntent.FLAG_IMMUTABLE);
         Notification n = new Notification.Builder(this, "remote")
                 .setSmallIcon(R.drawable.ic_stat)
-                .setContentTitle("RemoteMate is ready")
+                .setContentTitle("ClickMate is ready")
                 .setContentText("Tap to show or hide it. Or swipe the bar on the right edge.")
                 .setContentIntent(toggle)
                 .addAction(new Notification.Action.Builder(null, "Turn off", stop).build())
@@ -187,7 +187,7 @@ public class RemoteService extends Service implements TvDriver.Listener {
                 WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
                 PixelFormat.TRANSLUCENT);
         handleLp.gravity = Gravity.TOP | Gravity.START;
-        handleLp.setTitle("RemoteMate handle");
+        handleLp.setTitle("ClickMate handle");
         f.setOnTouchListener(new View.OnTouchListener() {
             float sx, sy; long t0; boolean opened, dragging; int startY;
             final Runnable startDrag = () -> { dragging = true; handle.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS); bar.setAlpha(1f); };
@@ -261,7 +261,7 @@ public class RemoteService extends Service implements TvDriver.Listener {
                 PixelFormat.TRANSLUCENT);
         panelLp.gravity = Gravity.TOP | Gravity.START;
         panelLp.softInputMode = WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING;
-        panelLp.setTitle("RemoteMate");
+        panelLp.setTitle("ClickMate");
         placePanel();
     }
 

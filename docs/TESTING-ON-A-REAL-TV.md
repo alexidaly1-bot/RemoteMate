@@ -19,7 +19,7 @@ Not tested: anything that needs a real phone, real TV, camera or mic.
 ## Fire TV (Caitlin's Fire TV)
 10. On the Fire TV: Settings › My Fire TV › Developer options › ADB debugging = On.
     No Developer options? Settings › My Fire TV › About, press OK on the device name 7 times.
-11. In RemoteMate tap the Fire TV → TV asks "Allow USB debugging?" → tick Always allow → Allow.
+11. In ClickMate tap the Fire TV → TV asks "Allow USB debugging?" → tick Always allow → Allow.
 12. Buttons, touchpad (check how quick it feels), hold OK, volume, Settings, Netflix/YouTube/Prime buttons.
 13. Voice: phone hears you → Fire TV search opens and the words are typed.
 14. Turn the Fire TV off and on: reconnects without asking again.

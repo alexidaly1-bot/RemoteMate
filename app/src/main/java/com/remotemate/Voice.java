@@ -87,7 +87,7 @@ final class Voice {
                     if (!heard && now - start > 6000) break;             // never started
                     if (now - start > 15000) break;                       // safety limit
                 }
-                if (allSilent) out.js("onVoice('error','The phone mic gave no sound. Open RemoteMate once, then try again.')");
+                if (allSilent) out.js("onVoice('error','The phone mic gave no sound. Open ClickMate once, then try again.')");
             } catch (Exception e) {
                 out.js("onVoice('error'," + q("Voice stopped: " + e.getMessage()) + ")");
             } finally {

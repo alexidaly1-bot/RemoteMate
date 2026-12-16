@@ -1,4 +1,4 @@
-# RemoteMate
+# ClickMate
 
 A universal TV remote for Android phones and Chromebooks. Works over Wi-Fi. Version 1.1.
 
