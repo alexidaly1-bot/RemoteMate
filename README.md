@@ -22,9 +22,9 @@ echo "sdk.dir=/path/to/android-sdk" > local.properties
 Release signing reads `keystore.properties` (not in git):
 
 ```
-storeFile=signing/remotemate-upload.jks
+storeFile=signing/clickmate-upload.jks
 storePassword=…
-keyAlias=remotemate
+keyAlias=clickmate
 keyPassword=…
 ```
 
